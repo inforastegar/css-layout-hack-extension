@@ -1,43 +1,170 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fa" dir="rtl">
 <head>
-    <!-- Metadata for character set, viewport, and compatibility -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Css Layout Hack</title>
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="./assets/style/popup.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Layout Hack</title>
+  <link rel="stylesheet" href="./popup.css">
 </head>
-
 <body>
-    <!-- Popup container -->
-    <div class="popup">
-        <!-- Title section with colored spans -->
-        <h1><span class="yellow">Css <span class="eye">👀</span> </span><span class="blue">Layout 🔦 Hack 🗂️</span>
-        </h1>
-        <!-- Toggle button container -->
-        <div class="button">
-            <!-- On state -->
-            <div class="half" style="left: 5px;">On</div>
-            <!-- Off state -->
-            <div class="half" style="right: 5px; text-align: right;">Off</div>
-            <!-- Circular indicator -->
-            <div class="circle"></div>
+  <div class="shell">
+    <!-- Header Banner (Rava CRM SectionBanner) -->
+    <header class="rava-banner">
+      <div class="rava-brand">
+        <span class="icon-tile" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 2 7l10 5 10-5-10-5z"/>
+            <path d="m2 12 10 5 10-5"/>
+            <path d="m2 17 10 5 10-5"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 id="app-title" dir="ltr">CSS Layout Hack</h1>
+            <span class="version-pill" id="version-badge" dir="ltr">v3.0.0</span>
+          </div>
+          <p class="brand-sub" data-i18n="subtitle">بازرس بصری لایه‌ها و چیدمان CSS</p>
         </div>
-        <!-- Image separator -->
-        <img src="../assets/img/line.png" class="line" alt="Line">
-        <!-- Footer link -->
-        <p class="links">
-            <a href="https://github.com/rastegardev/css-layout-hack-extension#%EF%B8%8F--description" target="_blank">About</a>
-            <a href="https://github.com/rastegardev/css-layout-hack-extension#--privacy-policy" target="_blank">Privacy policy</a>
-            <a href="https://github.com/rastegardev/css-layout-hack-extension" target="_blank">Source code</a>
-            <a href="https://github.com/rastegardev/css-layout-hack-extension/issues" target="_blank">Report issue</a>
-        </p>
-    </div>
-    <!-- JavaScript -->
-    <script src="./popup.js"></script>
-</body>
+      </div>
 
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="icon-btn" title="Switch language / تغییر زبان" aria-label="Switch language">EN</button>
+        <button type="button" id="theme-toggle" class="icon-btn" title="تغییر پوسته روشن/تاریک" aria-label="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Tab Status Strip -->
+    <div class="status-strip" id="status-strip">
+      <span class="status-pill" id="status-pill" data-state="idle">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text" data-i18n="statusChecking">در حال بررسی تب فعال…</span>
+      </span>
+      <span class="live-counter" id="live-counter" hidden></span>
+    </div>
+
+    <!-- Contextual Alert (Rava CRM AlertBox) -->
+    <div id="alert-box" class="rava-alert" role="status" aria-live="polite" data-tone="info" hidden></div>
+
+    <!-- Master Power Switch (Rava CRM ToggleRow) -->
+    <button id="master-toggle" class="rava-toggle" type="button" role="switch" aria-checked="false" data-enabled="false">
+      <span class="toggle-copy">
+        <span class="toggle-title-row">
+          <span class="toggle-title" data-i18n="toggleTitle">نمایش لایه‌های چیدمان</span>
+          <span class="rava-badge" id="toggle-badge" data-on="false" data-i18n="statusOff">غیرفعال</span>
+          <kbd class="kbd-hint" dir="ltr" title="Keyboard shortcut">Alt+Shift+L</kbd>
+        </span>
+        <span class="toggle-desc" data-i18n="toggleDesc">خطوط تفکیک لایه‌ها، بازرسی شناور، نمایش z-index و تشخیص سرریز افقی در این تب</span>
+      </span>
+      <span class="switch-track" aria-hidden="true">
+        <span class="switch-thumb"></span>
+      </span>
+    </button>
+
+    <!-- Settings Panel (Rava CRM Panel) -->
+    <section class="rava-panel" aria-labelledby="settings-heading">
+      <header class="panel-header">
+        <div class="panel-title-wrap">
+          <span class="panel-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </span>
+          <h2 id="settings-heading" class="panel-title" data-i18n="settingsTitle">تنظیمات نمایش و بازرسی</h2>
+        </div>
+        <button type="button" id="reset-all" class="btn-ghost-xs" data-i18n="resetAll">بازنشانی</button>
+      </header>
+
+      <div class="panel-body">
+        <!-- Visualization Mode -->
+        <div class="control-group">
+          <div class="label-row">
+            <span class="rava-label" id="mode-label" data-i18n="modeLabel">حالت رنگ‌بندی لایه‌ها</span>
+            <span class="source-chip" id="mode-chip" data-i18n="modeChipDepth">عمق درخت DOM</span>
+          </div>
+          <div class="segmented" role="radiogroup" aria-labelledby="mode-label" id="mode-segmented">
+            <button type="button" class="seg-btn" role="radio" aria-checked="true" data-value="depth" data-i18n="modeDepth">عمق لایه‌ها</button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="semantic" data-i18n="modeSemantic">معنایی</button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="wireframe" data-i18n="modeWireframe">خطوط تنها</button>
+          </div>
+          <div class="legend-strip" id="legend-strip" aria-label="Color legend"></div>
+        </div>
+
+        <!-- Sliders Grid -->
+        <div class="sliders-grid">
+          <div class="control-group">
+            <div class="label-row">
+              <label for="outline-width" class="rava-label" data-i18n="outlineLabel">ضخامت خطوط</label>
+              <output id="outline-width-value" for="outline-width" class="size-badge" dir="ltr">1px</output>
+            </div>
+            <input type="range" id="outline-width" class="rava-range" min="1" max="3" step="0.5" value="1" aria-label="Outline thickness">
+            <div class="range-ticks" aria-hidden="true">
+              <span>1px</span><span>2px</span><span>3px</span>
+            </div>
+          </div>
+
+          <div class="control-group" id="opacity-group">
+            <div class="label-row">
+              <label for="fill-opacity" class="rava-label" data-i18n="opacityLabel">شفافیت پس‌زمینه</label>
+              <output id="fill-opacity-value" for="fill-opacity" class="size-badge" dir="ltr">10%</output>
+            </div>
+            <input type="range" id="fill-opacity" class="rava-range" min="0" max="25" step="5" value="10" aria-label="Layer fill opacity">
+            <div class="range-ticks" aria-hidden="true">
+              <span>0%</span><span>10%</span><span>25%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Developer Inspector Tools -->
+        <div class="control-group">
+          <div class="label-row">
+            <span class="rava-label" data-i18n="toolsLabel">ابزارهای کمکی توسعه‌دهنده</span>
+          </div>
+          <div class="tool-list">
+            <button type="button" class="mini-toggle" id="opt-hover" role="switch" aria-checked="true" data-enabled="true">
+              <span class="mini-copy">
+                <span class="mini-title" data-i18n="toolHoverTitle">بازرس شناور عناصر (Hover)</span>
+                <span class="mini-desc" data-i18n="toolHoverDesc">نمایش ابعاد، تگ، کلاس، حاشیه و display روی هر عنصر</span>
+              </span>
+              <span class="mini-track" aria-hidden="true"><span class="mini-thumb"></span></span>
+            </button>
+
+            <button type="button" class="mini-toggle" id="opt-zindex" role="switch" aria-checked="true" data-enabled="true">
+              <span class="mini-copy">
+                <span class="mini-title" data-i18n="toolZTitle">نشانگرهای Z-Index</span>
+                <span class="mini-desc" data-i18n="toolZDesc">نمایش لایه‌بندی عمقی بدون تغییر در DOM صفحه</span>
+              </span>
+              <span class="mini-track" aria-hidden="true"><span class="mini-thumb"></span></span>
+            </button>
+
+            <button type="button" class="mini-toggle" id="opt-overflow" role="switch" aria-checked="false" data-enabled="false">
+              <span class="mini-copy">
+                <span class="mini-title" data-i18n="toolOverflowTitle">تشخیص سرریز افقی (Overflow)</span>
+                <span class="mini-desc" data-i18n="toolOverflowDesc">برجسته‌سازی عناصری که باعث اسکرول افقی ناخواسته می‌شوند</span>
+              </span>
+              <span class="mini-track" aria-hidden="true"><span class="mini-thumb"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Links -->
+    <footer class="links" aria-label="Links">
+      <a href="https://github.com/inforastegar/css-layout-hack-extension#readme" target="_blank" rel="noopener noreferrer" data-i18n="linkAbout">درباره</a>
+      <a href="https://github.com/inforastegar/css-layout-hack-extension#%D8%A7%D9%85%D9%86%DB%8C%D8%AA-%D9%88-%D8%AD%D8%B1%DB%8C%D9%85-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C" target="_blank" rel="noopener noreferrer" data-i18n="linkPrivacy">حریم خصوصی</a>
+      <a href="https://github.com/inforastegar/css-layout-hack-extension" target="_blank" rel="noopener noreferrer" data-i18n="linkSource">کد منبع</a>
+      <a href="https://github.com/inforastegar/css-layout-hack-extension/issues" target="_blank" rel="noopener noreferrer" data-i18n="linkIssues">گزارش خطا</a>
+    </footer>
+  </div>
+
+  <script src="./lib/config.js"></script>
+  <script src="./popup.js"></script>
+</body>
 </html>

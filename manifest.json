@@ -1,21 +1,44 @@
 {
-  "version": "2.2.2",
   "manifest_version": 3,
-  "name": "Css Layout Hack",
-  "author": "reza rastegar",
-  "description": "You can see website layers with different colors easily",
+  "version": "3.0.0",
+  "name": "CSS Layout Hack",
+  "short_name": "CSS Layout Hack",
+  "author": "Reza Rastegar",
+  "description": "Fast, privacy-first visual CSS layout debugger with color-coded layers, live hover inspector, z-index badges, and horizontal overflow detection.",
   "icons": {
-    "16": "assets/img/logo.png",
-    "32": "assets/img/logo.png",
-    "48": "assets/img/logo.png",
-    "128": "assets/img/logo.png"
+    "16": "assets/img/icon-16.png",
+    "32": "assets/img/icon-32.png",
+    "48": "assets/img/icon-48.png",
+    "128": "assets/img/icon-128.png"
   },
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["scripting", "activeTab", "storage"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none';"
+  },
+  "commands": {
+    "toggle-layout-hack": {
+      "suggested_key": {
+        "default": "Alt+Shift+L",
+        "mac": "Alt+Shift+L"
+      },
+      "description": "Toggle CSS Layout Hack on the active tab"
+    }
+  },
   "action": {
-    "default_title": "Css Layout Hack",
-    "default_popup": "popup.html"
+    "default_title": "CSS Layout Hack (Alt+Shift+L)",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/img/icon-16.png",
+      "32": "assets/img/icon-32.png",
+      "48": "assets/img/icon-48.png",
+      "128": "assets/img/icon-128.png"
+    }
   }
 }
