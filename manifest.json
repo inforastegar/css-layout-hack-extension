@@ -4,7 +4,7 @@
   "name": "CSS Layout Hack",
   "short_name": "CSS Layout Hack",
   "author": "Reza Rastegar",
-  "description": "Fast, privacy-first visual CSS layout debugger with color-coded layers, live hover inspector, z-index badges, and horizontal overflow detection.",
+  "description": "Visual CSS layout debugger with color-coded layers, live hover inspector, z-index badges, and horizontal overflow detection.",
   "icons": {
     "16": "assets/img/icon-16.png",
     "32": "assets/img/icon-32.png",

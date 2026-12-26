@@ -36,6 +36,10 @@ test('manifest.json is valid MV3 with least-privilege permissions & strict CSP',
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.version, '3.0.0');
+  assert.ok(
+    typeof manifest.description === 'string' && manifest.description.length > 0 && manifest.description.length <= 132,
+    `Manifest description must be <= 132 chars (got ${manifest.description?.length})`
+  );
   assert.deepEqual([...manifest.permissions].sort(), ['activeTab', 'scripting', 'storage']);
   assert.equal(manifest.host_permissions, undefined, 'Must not request broad host_permissions');
   assert.ok(manifest.content_security_policy?.extension_pages?.includes("script-src 'self'"));
